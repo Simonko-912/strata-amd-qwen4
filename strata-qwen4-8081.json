@@ -1,0 +1,99 @@
+{
+  "exe": "/home/simonko/strata/build-hip/strata",
+  "args": [
+    "--pack",
+    "/home/simonko/strata-prep/pack-trunk40",
+    "--native",
+    "/home/simonko/strata-prep/trunk40.gguf",
+    "--native-dense-gguf",
+    "/home/simonko/strata-prep/trunk40.gguf",
+    "--ple-gguf",
+    "/media/simonko/Adata/Qwen4-35B-A3B-abliterated-Mix-31G.gguf",
+    "--expert-profile",
+    "/home/simonko/strata-prep/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--mmap-experts",
+    "--prefill",
+    "2048",
+    "--max-context",
+    "131072",
+    "--kv",
+    "q4_0",
+    "--spec",
+    "2",
+    "--spec-min-p",
+    "0.5",
+    "--vram-reserve-mib",
+    "512",
+    "--pcie-frac",
+    "0.15",
+    "--ple-io",
+    "direct"
+  ],
+  "cwd": "/home/simonko/strata",
+  "tokenizer": "/home/simonko/strata-prep/pack-trunk40/tokenizer",
+  "model_name": "qwen4-35b-a3b-abliterated-mix",
+  "log": "/tmp/strata-qwen4-8081.log",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "gpu": [
+    0
+  ],
+  "env": {
+    "LD_LIBRARY_PATH": "/home/simonko/strata/terminal/.venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib:/home/simonko/strata/terminal/.venv/lib/python3.12/site-packages/_rocm_sdk_libraries_gfx101X_dgpu/lib:/home/simonko/strata/terminal/.venv/lib/python3.12/site-packages/_rocm_sdk_core/lib",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "GPU_PINNED_MIN_XFER_SIZE": "1048576",
+    "STRATA_PREFILL_CPU_SHARE": "0.8"
+  },
+  "mcp_servers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/simonko"
+      ]
+    },
+    "thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "fetch": {
+      "command": "/home/simonko/strata/terminal/.venv/bin/mcp-server-fetch"
+    },
+    "git": {
+      "command": "/home/simonko/strata/terminal/.venv/bin/mcp-server-git",
+      "args": [
+        "--repository",
+        "/home/simonko/strata"
+      ]
+    },
+    "time": {
+      "command": "/home/simonko/strata/terminal/.venv/bin/mcp-server-time"
+    }
+  },
+  "mcp": {
+    "timeout_s": 60,
+    "max_result_chars": 20000,
+    "max_rounds": 8
+  },
+  "vision": {
+    "exe": "/home/simonko/strata/terminal/build-vision/bin/strata-vision",
+    "mmproj": "/home/simonko/llama.cpp/mmproj-Q8_0.gguf",
+    "model": "/home/simonko/strata-prep/trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 4096,
+    "threads": 14
+  }
+}
